@@ -45,3 +45,17 @@ The frontend does not contain an API key and calls relative endpoints:
 Adding another provider later only requires a provider implementation and a factory entry; the routes and frontend do not need to change.
 
 Do not commit `.env` to Git.
+
+## Interface and security updates
+
+- Responsive scanner and assistant with a persistent theme, camera picker, cancelable browser requests, report export, and report-aware question shortcut.
+- Images are sent to the configured AI provider for analysis. Server verifies image formats, limits uploads to 10 MiB and 25 megapixels, and normalizes images to JPEG up to 2048 pixels per side.
+- The app is same-origin by default; debug mode is disabled unless explicitly configured.
+- Confidence estimates are AI self-reports, not validated probabilities. Reports are preliminary and should be checked with an agricultural expert.
+- Before exposing the app publicly, configure authentication, rate limiting, HTTPS, provider quotas and a production WSGI server. Browser cancellation does not guarantee cancellation of an in-flight provider request.
+
+## Local setup
+
+From backend, install requirements with `python -m pip install -r requirements.txt`, configure a local `.env` with a valid vision model and API key, and run `python app.py`.
+
+Run the mocked API tests from backend with `python -m unittest discover -s tests`.
