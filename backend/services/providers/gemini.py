@@ -143,10 +143,8 @@ Rules:
 4. If the disease cannot be determined reliably,
    write exactly:
    Unable to determine reliably
-5. Confidence must be a numerical percentage
-   between 1% and 100%.
-6. Confidence must represent your confidence in
-   the disease identification.
+5. Confidence is a self-reported estimate, not a calibrated probability. If not meaningful, write Unknown.
+6. Distinguish healthy plants, uncertain findings and likely disease; do not force a disease diagnosis.
 7. Mention only symptoms that are actually visible
    or reasonably supported by the image.
 8. Explain how the identified disease usually happens.
